@@ -1,0 +1,733 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Lea - Our Story</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#260e12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Lea">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f8eee8;
+      color: #3a2022;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 760px;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(25,7,11,.92), rgba(48,13,20,.65)),
+        url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=2000&q=85')
+        center/cover;
+      color: white;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 45%, transparent, rgba(20,5,8,.55));
+      pointer-events: none;
+    }
+
+    header {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      color: #f0c7a0;
+      margin-bottom: 20px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f4e6df;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: #e7ad8d;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1150px;
+      margin: 95px auto 0;
+      padding: 20px 35px 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+
+    .hero-text {
+      max-width: 570px;
+    }
+
+    .small-title {
+      color: #e6b99d;
+      letter-spacing: 5px;
+      font-size: 11px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(90px, 14vw, 155px);
+      font-weight: 400;
+      line-height: 1;
+      color: #f3d5bd;
+      text-shadow: 0 5px 30px rgba(0,0,0,.3);
+    }
+
+    .hero h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 400;
+      margin-top: 15px;
+      color: #f5e5dd;
+    }
+
+    .hero-text p {
+      color: #dfc8bf;
+      font-size: 13px;
+      line-height: 2;
+      margin: 20px 0 32px;
+      max-width: 440px;
+    }
+
+    .main-button {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #8d293b;
+      border: 1px solid #c47a79;
+      color: white;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .main-button:hover {
+      background: #b64b5c;
+      transform: translateY(-3px);
+    }
+
+    .polaroid {
+      background: #fffaf4;
+      padding: 13px 13px 48px;
+      width: 290px;
+      transform: rotate(5deg);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4);
+      flex-shrink: 0;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 310px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .polaroid p {
+      color: #7d3540;
+      text-align: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 28px;
+      padding-top: 10px;
+    }
+
+    /* SECTIONS */
+
+    .section {
+      padding: 90px 25px;
+      text-align: center;
+    }
+
+    .section-label {
+      color: #a34b58;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 500;
+      color: #57242e;
+      margin-bottom: 18px;
+    }
+
+    .section-intro {
+      max-width: 620px;
+      margin: auto;
+      color: #876c69;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    /* FEATURE CARDS */
+
+    .features {
+      max-width: 1100px;
+      margin: 50px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: #fffaf6;
+      padding: 35px 22px;
+      border: 1px solid #ead7ce;
+      box-shadow: 0 10px 30px rgba(75,30,35,.06);
+      transition: .3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 15px 35px rgba(75,30,35,.12);
+    }
+
+    .feature-icon {
+      font-size: 35px;
+      margin-bottom: 18px;
+    }
+
+    .feature-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 27px;
+      color: #762d3c;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p {
+      font-size: 12px;
+      line-height: 1.9;
+      color: #927a73;
+    }
+
+    /* MEMORIES */
+
+    .memories {
+      background: #f0ded5;
+    }
+
+    .memory-box {
+      max-width: 850px;
+      margin: 40px auto 0;
+      padding: 45px 30px;
+      background: #fff9f4;
+      border: 1px solid #e6cfc4;
+    }
+
+    .memory-box h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 48px;
+      color: #8e3c4b;
+      margin-bottom: 15px;
+    }
+
+    .memory-box p {
+      color: #856b65;
+      font-size: 13px;
+      line-height: 2.2;
+    }
+
+    /* TIMELINE */
+
+    .timeline {
+      max-width: 700px;
+      margin: 45px auto 0;
+      border-left: 2px solid #b66c75;
+      text-align: left;
+      padding-left: 30px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 35px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #8d293b;
+      border-radius: 50%;
+      left: -37px;
+      top: 5px;
+    }
+
+    .timeline-item h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: #782f3d;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      font-size: 13px;
+      color: #927b73;
+      line-height: 1.8;
+    }
+
+    /* COUNTER */
+
+    .counter-section {
+      background:
+        linear-gradient(rgba(35,8,14,.88), rgba(35,8,14,.88)),
+        url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1600&q=80')
+        center/cover;
+      color: white;
+    }
+
+    .counter-section h2 {
+      color: #f4d7c6;
+    }
+
+    .counter-section .section-label {
+      color: #e7ad9e;
+    }
+
+    .counter {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .counter-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      color: #f1c3a5;
+      font-weight: 500;
+    }
+
+    .counter-item span {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: #e8d0c6;
+      text-transform: uppercase;
+    }
+
+    /* GALLERY AND LETTERS */
+
+    .simple-grid {
+      max-width: 1000px;
+      margin: 40px auto 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .placeholder {
+      min-height: 190px;
+      background: linear-gradient(145deg, #ead2c8, #fff8f2);
+      display: grid;
+      place-items: center;
+      color: #9b5660;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      border: 1px solid #e5c9bf;
+    }
+
+    .letter {
+      max-width: 750px;
+      margin: 35px auto 0;
+      padding: 40px;
+      background: #fffaf6;
+      border: 1px solid #ead7ce;
+      color: #806761;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      line-height: 1.8;
+      font-style: italic;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #260e12;
+      color: #e9c9bb;
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    footer h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 45px;
+      font-weight: 400;
+      color: #f1c9ad;
+      margin-bottom: 10px;
+    }
+
+    footer p {
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 750px) {
+      .hero {
+        min-height: auto;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      nav a {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .hero-content {
+        margin-top: 45px;
+        padding: 20px 25px 75px;
+        flex-direction: column;
+        text-align: center;
+        gap: 45px;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .polaroid {
+        width: 240px;
+      }
+
+      .polaroid img {
+        height: 250px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .simple-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 20px;
+      }
+
+      .section h2 {
+        font-size: 39px;
+      }
+
+      .counter {
+        gap: 25px;
+      }
+
+      .counter-item strong {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+
+    <header>
+      <div class="logo">Lea ♡</div>
+
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#memories">Memories</a>
+        <a href="#timeline">Our Timeline</a>
+        <a href="#time">Time Together</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#letters">Letters</a>
+      </nav>
+    </header>
+
+    <div class="hero-content">
+
+      <div class="hero-text">
+        <div class="small-title">A story written by two hearts</div>
+
+        <h1>Lea ♡</h1>
+
+        <h2>A beautiful journey... together ♡</h2>
+
+        <p>
+          Two hearts, one story, a lifetime of memories.
+          Every moment has a meaning, and every memory
+          is a part of our beautiful journey.
+        </p>
+
+        <a href="#memories" class="main-button">
+          Explore Our Story
+        </a>
+      </div>
+
+      <div class="polaroid">
+        <img
+          src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=700&q=85"
+          alt="A beautiful rose"
+        >
+        <p>Forever in my heart ♡</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOME FEATURES -->
+  <section class="section" id="features">
+    <div class="section-label">Our little universe</div>
+    <h2>Every Moment Matters</h2>
+
+    <p class="section-intro">
+      A special place for our memories, our story,
+      and all the little moments that make it beautiful.
+    </p>
+
+    <div class="features">
+
+      <a href="#memories" class="feature-card">
+        <div class="feature-icon">🌹</div>
+        <h3>Memories</h3>
+        <p>Our beautiful moments, kept forever.</p>
+      </a>
+
+      <a href="#timeline" class="feature-card">
+        <div class="feature-icon">♡</div>
+        <h3>Our Timeline</h3>
+        <p>The chapters of our journey together.</p>
+      </a>
+
+      <a href="#time" class="feature-card">
+        <div class="feature-icon">⏳</div>
+        <h3>Time Together</h3>
+        <p>Every day is another page in our story.</p>
+      </a>
+
+      <a href="#gallery" class="feature-card">
+        <div class="feature-icon">📷</div>
+        <h3>Gallery</h3>
+        <p>A home for our favorite pictures.</p>
+      </a>
+
+      <a href="#letters" class="feature-card">
+        <div class="feature-icon">💌</div>
+        <h3>Letters</h3>
+        <p>Words and feelings worth keeping.</p>
+      </a>
+
+      <a href="#home" class="feature-card">
+        <div class="feature-icon">✨</div>
+        <h3>Our Story</h3>
+        <p>A journey that means so much.</p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- MEMORIES -->
+  <section class="section memories" id="memories">
+    <div class="section-label">The moments we keep</div>
+    <h2>Our Memories</h2>
+
+    <div class="memory-box">
+      <h3>Little moments, forever memories</h3>
+      <p>
+        This space is waiting for our favorite memories,
+        our pictures, and the moments we never want to forget.
+      </p>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section" id="timeline">
+    <div class="section-label">Every chapter matters</div>
+    <h2>Our Timeline</h2>
+
+    <p class="section-intro">
+      The beginning of a story made of moments.
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h3>January 14, 2024</h3>
+        <p>The beginning of our journey together.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>Beautiful Moments</h3>
+        <p>Memories and little moments to add here.</p>
+      </div>
+
+      <div class="timeline-item">
+        <h3>More Chapters Ahead</h3>
+        <p>Our story continues, one day at a time.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TIME TOGETHER -->
+  <section class="section counter-section" id="time">
+    <div class="section-label">Since January 14, 2024</div>
+    <h2>Time Together ♡</h2>
+
+    <p class="section-intro" style="color:#e8d0c6">
+      Every second is a part of our story.
+    </p>
+
+    <div class="counter">
+      <div class="counter-item">
+        <strong id="days">0</strong>
+        <span>Days</span>
+      </div>
+
+      <div class="counter-item">
+        <strong id="hours">0</strong>
+        <span>Hours</span>
+      </div>
+
+      <div class="counter-item">
+        <strong id="minutes">0</strong>
+        <span>Minutes</span>
+      </div>
+
+      <div class="counter-item">
+        <strong id="seconds">0</strong>
+        <span>Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section" id="gallery">
+    <div class="section-label">Captured moments</div>
+    <h2>Our Gallery</h2>
+
+    <p class="section-intro">
+      Our pictures will have their own special place here.
+    </p>
+
+    <div class="simple-grid">
+      <div class="placeholder">Our Memories ♡</div>
+      <div class="placeholder">Beautiful Days ♡</div>
+      <div class="placeholder">Forever ♡</div>
+    </div>
+  </section>
+
+  <!-- LETTERS -->
+  <section class="section memories" id="letters">
+    <div class="section-label">Words from the heart</div>
+    <h2>Letters for Lea</h2>
+
+    <div class="letter">
+      Every story has words that are difficult to explain.
+      This is a place for the words I want to keep,
+      the feelings I want to share,
+      and the memories I never want to lose. ♡
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <h2>Forever & Always</h2>
+    <p>MADE WITH LOVE ♡ LEA</p>
+  </footer>
+
+  <!-- COUNTER SCRIPT -->
+  <script>
+    const startDate = new Date(2024, 0, 14);
+
+    function updateCounter() {
+      const now = new Date();
+      const difference = now - startDate;
+
+      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((difference / (1000 * 60)) % 60);
+      const seconds = Math.floor((difference / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+
+  <!-- SERVICE WORKER -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .then(() => console.log("Lea app is ready"))
+          .catch(error => console.log("Service Worker error:", error));
+      });
+    }
+  </script>
+
+</body>
+</html>
